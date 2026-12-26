@@ -5,13 +5,13 @@
       "code": "DAILY 001",
       "title": "Casual Earth Tone Knit & Culotte",
       "description": "Setelan kasual earth tone: atasan knit lengan panjang warna beige-oatmeal yang lembut dipadukan dengan celana kulot high-waist cokelat susu, tas bahu minimalis krem, dan flat shoes senada.",
-      "ref_image_cdn": "https://cdn.jsdelivr.net/gh/<USERNAME>/<REPO>@main/assets/sets/daily-001.jpg",
+      "ref_image_cdn": "https://cdn.jsdelivr.net/gh/Faizin-A/katalog-daily-outfit@main/assets/sets/daily-001.jpg",
       "total_price": 425000,
       "items": [
         {
           "name": "Oversized Ribbed Knit Top Oatmeal",
           "price": 145000,
-          "shopee_url": "https://shoplee.co.id/daily-001-knit-top",
+          "shopee_url": "https://shopee.co.id/daily-001-knit-top",
           "link_warning": "PERLU_CEK_LINK: Typo domain 'shoplee.co.id' -> seharusnya 'shopee.co.id'"
         },
         {
@@ -30,7 +30,7 @@
       "code": "DAILY 002",
       "title": "Monochrome Smart Casual Blazer",
       "description": "Setelan smart casual monokrom: inner kaos putih bersih dibalut blazer cropped hitam, celana bahan straight-cut abu-abu gelap, dan loafers hitam klasik.",
-      "ref_image_cdn": "https://cdn.jsdelivr.net/gh/<USERNAME>/<REPO>@main/assets/sets/daily-002.jpg",
+      "ref_image_cdn": "https://cdn.jsdelivr.net/gh/Faizin-A/katalog-daily-outfit@main/assets/sets/daily-002.jpg",
       "total_price": 540000,
       "items": [
         {
@@ -54,7 +54,7 @@
       "code": "DAILY 003",
       "title": "Soft Sage Linen Set",
       "description": "Setelan linen adem warna sage green: kemeja linen relaxed-fit dengan lengan digulung santai, celana wide-leg linen senada, dan sandal slide putih.",
-      "ref_image_cdn": "https://cdn.jsdelivr.net/gh/<USERNAME>/<REPO>@main/assets/sets/daily-003.jpg",
+      "ref_image_cdn": "https://cdn.jsdelivr.net/gh/Faizin-A/katalog-daily-outfit@main/assets/sets/daily-003.jpg",
       "total_price": 395000,
       "items": [
         {
@@ -78,7 +78,7 @@
       "code": "DAILY 004",
       "title": "Denim & Striped Cardigan",
       "description": "Gaya santai harian: cardigan rajut motif garis hitam-putih di atas inner tank/kaos putih, dipadukan dengan celana jeans high-waist biru medium dan sneakers putih.",
-      "ref_image_cdn": "https://cdn.jsdelivr.net/gh/<USERNAME>/<REPO>@main/assets/sets/daily-004.jpg",
+      "ref_image_cdn": "https://cdn.jsdelivr.net/gh/Faizin-A/katalog-daily-outfit@main/assets/sets/daily-004.jpg",
       "total_price": 480000,
       "items": [
         {
@@ -102,7 +102,7 @@
       "code": "DAILY 005",
       "title": "Ivory Tunic & Pleated Skirt",
       "description": "Tampilan feminin lembut: tunik katun poplin warna ivory dengan detail kerah V-neck rapi, rok plisket panjang warna dusty pink, dan sling bag mungil.",
-      "ref_image_cdn": "https://cdn.jsdelivr.net/gh/<USERNAME>/<REPO>@main/assets/sets/daily-005.jpg",
+      "ref_image_cdn": "https://cdn.jsdelivr.net/gh/Faizin-A/katalog-daily-outfit@main/assets/sets/daily-005.jpg",
       "total_price": 430000,
       "items": [
         {
@@ -126,7 +126,7 @@
       "code": "DAILY 006",
       "title": "Terracotta Midi Dress & Vest",
       "description": "Layering modern: midi dress polos warna putih gading dilapisi knit vest tanpa lengan warna terracotta hangat, dilengkapi tote bag kanvas.",
-      "ref_image_cdn": "https://cdn.jsdelivr.net/gh/<USERNAME>/<REPO>@main/assets/sets/daily-006.jpg",
+      "ref_image_cdn": "https://cdn.jsdelivr.net/gh/Faizin-A/katalog-daily-outfit@main/assets/sets/daily-006.jpg",
       "total_price": 410000,
       "items": [
         {
@@ -150,7 +150,7 @@
       "code": "DAILY 007",
       "title": "Olive Cargo & Oversized Tee",
       "description": "Gaya streetwear santai: kaos oversized katun combed warna charcoal, celana cargo jogger warna olive green, dan chunky sneakers putih.",
-      "ref_image_cdn": "https://cdn.jsdelivr.net/gh/<USERNAME>/<REPO>@main/assets/sets/daily-007.jpg",
+      "ref_image_cdn": "https://cdn.jsdelivr.net/gh/Faizin-A/katalog-daily-outfit@main/assets/sets/daily-007.jpg",
       "total_price": 445000,
       "items": [
         {
@@ -174,7 +174,7 @@
       "code": "DAILY 008",
       "title": "Navy Blouse & White Palazzo",
       "description": "Tampilan rapi ke kantor atau kafe: blouse satin matte warna navy dengan detail lengan balon, celana palazzo putih tulang, dan heels pendek krem.",
-      "ref_image_cdn": "https://cdn.jsdelivr.net/gh/<USERNAME>/<REPO>@main/assets/sets/daily-008.jpg",
+      "ref_image_cdn": "https://cdn.jsdelivr.net/gh/Faizin-A/katalog-daily-outfit@main/assets/sets/daily-008.jpg",
       "total_price": 490000,
       "items": [
         {
@@ -198,7 +198,7 @@
       "code": "DAILY 009",
       "title": "Latte Set & Trench Outer",
       "description": "Gaya semi-formal hangat: atasan turtleneck tipis warna latte, celana bahan high-waist cokelat tua, dan outer trench ringan warna camel.",
-      "ref_image_cdn": "https://cdn.jsdelivr.net/gh/<USERNAME>/<REPO>@main/assets/sets/daily-009.jpg",
+      "ref_image_cdn": "https://cdn.jsdelivr.net/gh/Faizin-A/katalog-daily-outfit@main/assets/sets/daily-009.jpg",
       "total_price": 585000,
       "items": [
         {
@@ -222,7 +222,7 @@
       "code": "DAILY 010",
       "title": "Sky Blue Shirt & Cream Skirt",
       "description": "Tampilan segar harian: kemeja katun Oxford warna sky blue oversized, rok A-line panjang warna krem, dan shoulder bag cokelat.",
-      "ref_image_cdn": "https://cdn.jsdelivr.net/gh/<USERNAME>/<REPO>@main/assets/sets/daily-010.jpg",
+      "ref_image_cdn": "https://cdn.jsdelivr.net/gh/Faizin-A/katalog-daily-outfit@main/assets/sets/daily-010.jpg",
       "total_price": 415000,
       "items": [
         {
@@ -246,7 +246,7 @@
       "code": "DAILY 011",
       "title": "Charcoal Sweater & Checkered Skirt",
       "description": "Gaya preppy kasual: sweater crewneck rajut warna charcoal, rok midi motif kotak-kotak abu-cokelat, dan sepatu Mary Jane hitam.",
-      "ref_image_cdn": "https://cdn.jsdelivr.net/gh/<USERNAME>/<REPO>@main/assets/sets/daily-011.jpg",
+      "ref_image_cdn": "https://cdn.jsdelivr.net/gh/Faizin-A/katalog-daily-outfit@main/assets/sets/daily-011.jpg",
       "total_price": 465000,
       "items": [
         {
@@ -270,7 +270,7 @@
       "code": "DAILY 012",
       "title": "All-Black Minimalist Co-ord",
       "description": "Setelan serba hitam elegan: atasan blouse lengan panjang bertekstur crinkle hitam, celana kulot senada, dan tas selempang rantai minimalis.",
-      "ref_image_cdn": "https://cdn.jsdelivr.net/gh/<USERNAME>/<REPO>@main/assets/sets/daily-012.jpg",
+      "ref_image_cdn": "https://cdn.jsdelivr.net/gh/Faizin-A/katalog-daily-outfit@main/assets/sets/daily-012.jpg",
       "total_price": 455000,
       "items": [
         {
