@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAILY OUTFIT — AI Virtual Try-On Studio</title>
+  <style>
+    :root {
+      --bg: #0c0d10;
+      --surface: #14161b;
+      --surface-2: #1c1f26;
+      --border: #2a2e39;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #e5c07b;
+      --accent-hover: #f0cf92;
+      --danger: #f87171;
+      --warn: #fbbf24;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    header h1 {
+      font-size: 1.5rem;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    header p {
+      color: var(--muted);
+      font-size: 0.875rem;
+      margin-top: 4px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .step-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .step-badge {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .upload-box {
+      border: 1.5px dashed var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s;
+      background: var(--surface-2);
+    }
+    .upload-box:hover { border-color: var(--accent); }
+    .upload-box input { display: none; }
+    .preview-img {
+      max-height: 240px;
+      border-radius: 8px;
+      margin-top: 12px;
+      display: none;
+      margin-left: auto;
+      margin-right: auto;
+      object-fit: contain;
+    }
+    .privacy-note {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    .option-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .option-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+    .option-btn.active {
+      border-color: var(--accent);
+      background: rgba(229, 192, 123, 0.12);
+      color: var(--accent);
+    }
+    select {
+      width: 100%;
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .catalog-link {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .catalog-link:hover { text-decoration: underline; }
+    .generate-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--accent);
+      color: #111;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .generate-btn:hover:not(:disabled) { background: var(--accent-hover); }
+    .generate-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .status {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .status.error { color: var(--danger); }
+    .result-section { display: none; margin-top: 24px; }
+    .result-img {
+      width: 100%;
+      max-height: 520px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: var(--surface-2);
+      margin-bottom: 16px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { color: var(--muted); font-weight: 500; }
+    .shopee-link {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .shopee-link:hover { text-decoration: underline; }
+    .warn-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      color: #111;
+      background: var(--warn);
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+    }
+    .total-row td {
+      font-weight: 700;
+      color: var(--accent);
+      border-bottom: none;
+      padding-top: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>DAILY OUTFIT STUDIO</h1>
+      <p>AI Virtual Try-On Katalog Outfit Perempuan</p>
+    </header>
+
+    <div class="card">
+      <div class="step-title"><span class="step-badge">1</span> Upload Foto Customer</div>
+      <label class="upload-box" id="uploadBox">
+        <input type="file" id="photoInput" accept="image/*" />
+        <span id="uploadLabel">Klik untuk pilih 1 foto full-body / half-body</span>
+        <img id="previewImg" class="preview-img" alt="Preview foto customer" />
+      </label>
+      <p class="privacy-note">Foto hanya dipakai untuk proses try-on, tidak disimpan permanen tanpa izin</p>
+    </div>
+
+    <div class="card">
+      <div class="step-title"><span class="step-badge">2</span> Pilihan Gaya</div>
+      <div class="option-group" id="hijabGroup">
+        <button type="button" class="option-btn active" data-value="Hijab">Hijab</button>
+        <button type="button" class="option-btn" data-value="Non-Hijab">Non-Hijab</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="step-title"><span class="step-badge">3</span> Pilihan Outfit</div>
+      <div class="option-group" id="modeGroup">
+        <button type="button" class="option-btn active" data-value="Random">Random</button>
+        <button type="button" class="option-btn" data-value="Custom">Custom</button>
+      </div>
+      <select id="customSelect" style="display:none;"></select>
+      <a class="catalog-link" href="https://drive.google.com/file/d/1dA-sNCEdggaVnMgYKKcwjXCWNg0uoagW/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+        lihat kode &amp; foto outfit &rarr;
+      </a>
+    </div>
+
+    <button type="button" id="generateBtn" class="generate-btn">Generate Virtual Try-On</button>
+    <div id="statusText" class="status"></div>
+
+    <div id="resultSection" class="card result-section">
+      <div class="step-title"><span class="step-badge">Hasil</span> <span id="resultSetTitle"></span></div>
+      <img id="resultImg" class="result-img" alt="Hasil Virtual Try-On" />
+      <table>
+        <thead>
+          <tr>
+            <th>Kode</th>
+            <th>Nama Item</th>
+            <th>Harga</th>
+            <th>Shopee</th>
+          </tr>
+        </thead>
+        <tbody id="resultTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    // TODO: Di produksi, arahkan ke backend/serverless proxy Anda (JANGAN hardcode Gemini API key di client).
+    const PROXY_ENDPOINT = "/api/gemini-tryon";
+
+    let CATALOG_DAILY_OUTFIT = [];
+    let customerBase64 = null;
+    let customerMime = "image/jpeg";
+    let selectedHijab = "Hijab";
+    let selectedMode = "Random";
+
+    const photoInput = document.getElementById("photoInput");
+    const previewImg = document.getElementById("previewImg");
+    const uploadLabel = document.getElementById("uploadLabel");
+    const customSelect = document.getElementById("customSelect");
+    const generateBtn = document.getElementById("generateBtn");
+    const statusText = document.getElementById("statusText");
+    const resultSection = document.getElementById("resultSection");
+    const resultImg = document.getElementById("resultImg");
+    const resultSetTitle = document.getElementById("resultSetTitle");
+    const resultTableBody = document.getElementById("resultTableBody");
+
+    async function loadCatalog() {
+      const res = await fetch("./data/catalog-daily-outfit.json");
+      const data = await res.json();
+      CATALOG_DAILY_OUTFIT = data.sets || [];
+      customSelect.innerHTML = CATALOG_DAILY_OUTFIT
+        .map(s => `<option value="${s.code}">${s.code} — ${s.title}</option>`)
+        .join("");
+    }
+    loadCatalog().catch(() => {
+      statusText.textContent = "Gagal memuat data katalog.";
+      statusText.className = "status error";
+    });
+
+    photoInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      customerMime = file.type || "image/jpeg";
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = reader.result;
+        previewImg.src = dataUrl;
+        previewImg.style.display = "block";
+        uploadLabel.textContent = file.name;
+        customerBase64 = dataUrl.split(",")[1];
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("hijabGroup").addEventListener("click", (e) => {
+      if (!e.target.classList.contains("option-btn")) return;
+      document.querySelectorAll("#hijabGroup .option-btn").forEach(b => b.classList.remove("active"));
+      e.target.classList.add("active");
+      selectedHijab = e.target.dataset.value;
+    });
+
+    document.getElementById("modeGroup").addEventListener("click", (e) => {
+      if (!e.target.classList.contains("option-btn")) return;
+      document.querySelectorAll("#modeGroup .option-btn").forEach(b => b.classList.remove("active"));
+      e.target.classList.add("active");
+      selectedMode = e.target.dataset.value;
+      customSelect.style.display = selectedMode === "Custom" ? "block" : "none";
+    });
+
+    async function fetchImageAsBase64(url) {
+      if (!url || url.includes("<USERNAME>") || url.includes("<REPO>")) return null;
+      try {
+        const res = await fetch(url);
+        if (!res.ok) return null;
+        const blob = await res.blob();
+        return await new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onloadend = () => resolve({
+            base64: reader.result.split(",")[1],
+            mimeType: blob.type || "image/jpeg"
+          });
+          reader.onerror = () => resolve(null);
+          reader.readAsDataURL(blob);
+        });
+      } catch {
+        return null;
+      }
+    }
+
+    function formatRupiah(num) {
+      return "Rp " + Number(num).toLocaleString("id-ID");
+    }
+
+    function renderResultTable(set) {
+      resultSetTitle.textContent = `${set.code} — ${set.title}`;
+      const rows = set.items.map(item => `
+        <tr>
+          <td>${set.code}</td>
+          <td>${item.name}${item.link_warning ? `<span class="warn-tag">Cek Link</span>` : ""}</td>
+          <td>${formatRupiah(item.price)}</td>
+          <td><a class="shopee-link" href="${item.shopee_url}" target="_blank" rel="noopener noreferrer">Buka Shopee</a></td>
+        </tr>
+      `).join("");
+
+      const totalRow = `
+        <tr class="total-row">
+          <td colspan="2">Total Harga 1 Set</td>
+          <td colspan="2">${formatRupiah(set.total_price)}</td>
+        </tr>
+      `;
+      resultTableBody.innerHTML = rows + totalRow;
+    }
+
+    generateBtn.addEventListener("click", async () => {
+      if (!customerBase64) {
+        statusText.textContent = "Silakan upload 1 foto customer terlebih dahulu.";
+        statusText.className = "status error";
+        return;
+      }
+      if (!CATALOG_DAILY_OUTFIT.length) return;
+
+      const chosenSet = selectedMode === "Random"
+        ? CATALOG_DAILY_OUTFIT[Math.floor(Math.random() * CATALOG_DAILY_OUTFIT.length)]
+        : CATALOG_DAILY_OUTFIT.find(s => s.code === customSelect.value);
+
+      generateBtn.disabled = true;
+      statusText.className = "status";
+      statusText.textContent = `Memproses ${chosenSet.code} (${selectedHijab})...`;
+
+      const refImage = await fetchImageAsBase64(chosenSet.ref_image_cdn);
+
+      const prompt = [
+        "Lakukan virtual try-on outfit perempuan pada foto customer.",
+        "ATURAN KETAT: Kunci bentuk tubuh, pose, warna kulit, dan detail wajah sesuai foto customer (tidak boleh berubah).",
+        `Gaya kepala: ${selectedHijab === "Hijab" ? "Gunakan hijab yang rapi dan serasi dengan warna outfit." : "Non-Hijab, pertahankan rambut asli customer."}`,
+        `Outfit yang dikenakan (${chosenSet.code}): ${chosenSet.description}`,
+        refImage ? "Gunakan gambar referensi outfit kedua sebagai acuan warna, potongan, dan detail pakaian." : "Gunakan deskripsi teks outfit di atas sebagai acuan utama."
+      ].join(" ");
+
+      const parts = [
+        { text: prompt },
+        { inlineData: { mimeType: customerMime, data: customerBase64 } }
+      ];
+      if (refImage) {
+        parts.push({ inlineData: { mimeType: refImage.mimeType, data: refImage.base64 } });
+      }
+
+      try {
+        const res = await fetch(PROXY_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ parts }] })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const imgPart = data?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+        if (!imgPart) throw new Error("Gambar hasil tidak ditemukan pada respons API.");
+
+        resultImg.src = `data:${imgPart.inlineData.mimeType || "image/png"};base64,${imgPart.inlineData.data}`;
+        renderResultTable(chosenSet);
+        resultSection.style.display = "block";
+        statusText.textContent = "Selesai.";
+      } catch (err) {
+        renderResultTable(chosenSet);
+        resultSection.style.display = "block";
+        resultImg.removeAttribute("src");
+        statusText.className = "status error";
+        statusText.textContent = `Gagal memanggil proxy Gemini (${err.message}). Rincian set ${chosenSet.code} tetap ditampilkan.`;
+      } finally {
+        generateBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
